@@ -1,0 +1,30 @@
+
+#include <stdio.h>
+
+union Data
+{
+    int i;
+    char ch;
+    float f;
+};
+
+int main()
+{
+    union Data d;
+
+    printf("Size of union = %zu bytes\n", sizeof(d));
+
+    printf("\nEnter integer: ");
+    scanf("%d", &d.i);
+    printf("Integer = %d\n", d.i);
+
+    printf("\nEnter character: ");
+    scanf(" %c", &d.ch);
+    printf("Character = %c\n", d.ch);
+
+    printf("\nEnter float: ");
+    scanf("%f", &d.f);
+    printf("Float = %.2f\n", d.f);
+
+    return 0;
+}
