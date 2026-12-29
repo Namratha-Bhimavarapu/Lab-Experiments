@@ -1,0 +1,31 @@
+
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char text[100] = "Hello World";
+    char data[100] = {0};
+
+    fp = fopen("data.dat", "wb");
+
+    if(fp == NULL)
+        return 1;
+
+    fwrite(text, sizeof(char), sizeof(text), fp);
+
+    fclose(fp);
+
+    fp = fopen("data.dat", "rb");
+
+    if(fp == NULL)
+        return 1;
+
+    fread(data, sizeof(char), sizeof(data), fp);
+
+    printf("File contents = %s", data);
+
+    fclose(fp);
+
+    return 0;
+}
